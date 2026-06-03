@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="SG Contabilidade — Contabilidade estratégica em Balneário Camboriú. Planejamento tributário, departamento pessoal e gestão fiscal para MEI, Simples Nacional, Lucro Presumido e Lucro Real." />
+<title>SG Contabilidade — Contabilidade que economiza. Gestão que cresce.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ─────────────────────────────────────────────────────
+     DESIGN TOKENS — extraídos do Design System v1.0
+  ───────────────────────────────────────────────────── */
+  :root {
+    /* Pretos */
+    --sg-black:       #080808;
+    --sg-black-2:     #111111;
+    --sg-black-3:     #1C1C1C;
+
+    /* Escala Ouro */
+    --sg-gold-50:     #FDFAF0;
+    --sg-gold-100:    #FAF0D0;
+    --sg-gold-200:    #F5DFA0;
+    --sg-gold-300:    #F0CB6A;
+    --sg-gold-400:    #E8B830;
+    --sg-gold-500:    #D4A017;
+    --sg-gold-600:    #C9920F;
+    --sg-gold-700:    #B07A0A;
+    --sg-gold-800:    #8A5D00;
+    --sg-gold-900:    #5C3D00;
+
+    /* Neutros */
+    --sg-cream:       #F7F2E8;
+    --sg-cream-2:     #EDE5D0;
+    --sg-border:      #E0D8CC;
+    --sg-warm-gray:   #C8BCA8;
+    --sg-mid-gray:    #888078;
+    --sg-dark-gray:   #444040;
+
+    /* Complementar Navy */
+    --sg-navy-900:    #0D1B2E;
+    --sg-navy-800:    #162440;
+    --sg-navy-700:    #1E3055;
+    --sg-slate-600:   #3A4A5C;
+
+    /* Tipografia */
+    --font-display:   'Cormorant Garamond', Georgia, serif;
+    --font-body:      'DM Sans', system-ui, -apple-system, sans-serif;
+
+    /* Espaçamento */
+    --space-xs:       4px;
+    --space-sm:       8px;
+    --space-md:       16px;
+    --space-lg:       24px;
+    --space-xl:       40px;
+    --space-2xl:      64px;
+    --space-3xl:      96px;
+
+    /* Raios */
+    --radius-sm:      4px;
+    --radius-md:      8px;
+    --radius-lg:      12px;
+
+    /* Bordas e transições */
+    --border:         0.5px solid var(--sg-border);
+    --border-gold:    0.5px solid var(--sg-gold-500);
+    --transition:     200ms ease;
+    --transition-slow: 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    /* Largura máxima de container */
+    --container:      1180px;
+  }
+
+  /* ─────────────────────────────────────────────────────
+     INTRO GATE — Splash inicial: clique no logo para entrar
+  ───────────────────────────────────────────────────── */
+  body.intro-active { overflow: hidden; }
+
+  .intro-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--sg-black);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+      opacity 900ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      visibility 0s linear 950ms;
+  }
+  .intro-gate::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(212, 160, 23, 0.10) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  /* SAÍDA CINEMATOGRÁFICA — Versão OTIMIZADA (apenas transform + opacity)
+     Princípio: zero filter animado, zero background animado, zero mix-blend.
+     Tudo aceleração de GPU pura.
+
+     Sequência (1.1s total):
+     0ms       → clique
+     0-180ms   → logo carrega (contrai)
+     180-700ms → logo dispara (scale até 8x + opacity)
+     180-900ms → flash dourado expande + 6 raios disparam
+     400-1100ms→ gate faz fade out
+     1200ms    → DOM limpo */
+  .intro-gate.is-leaving {
+    transition:
+      opacity 600ms cubic-bezier(0.6, 0, 0.4, 1) 400ms,
+      visibility 0s linear 1000ms;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  /* Para todas as animações contínuas do logo durante a saída — libera GPU */
+  .intro-gate.is-leaving .intro-shine { display: none; }
+  .intro-gate.is-leaving .intro-logo-wrap::before {
+    animation: none;
+    opacity: 0.7;
+  }
+  .intro-gate.is-leaving .intro-logo {
+    animation: none;
+    filter: none;       /* remove drop-shadows pesados durante o scale-up */
+    will-change: transform, opacity;
+  }
+  .intro-gate.is-leaving .intro-logo-wrap {
+    animation: logoLaunch 900ms cubic-bezier(0.55, 0, 0.3, 1) forwards;
+    transition: none;
+    will-change: transform, opacity;
+  }
+  .intro-gate.is-leaving .intro-hint {
+    opacity: 0;
+    transform: translate(-50%, 18px);
+    transition: opacity 200ms ease, transform 200ms ease;
+  }
+
+  /* Logo launch — APENAS transform + opacity (GPU puro) */
+  @keyframes logoLaunch {
+    0%   { transform: scale(1)    translateZ(0); opacity: 1; }
+    12%  { transform: scale(0.92) translateZ(0); opacity: 1; }
+    22%  { transform: scale(0.88) translateZ(0); opacity: 1; }
+    45%  { transform: scale(2.2)  translateZ(0); opacity: 1; }
+    70%  { transform: scale(5)    translateZ(0); opacity: 0.5; }
+    100% { transform: scale(8)    translateZ(0); opacity: 0; }
+  }
+
+  /* FLASH — sem blur, sem mix-blend. Gradient estático, só anima transform+opacity */
+  .intro-flash {
+    position: fixed;
+    top: 50%; left: 50%;
+    width: 240px; height: 240px;
+    margin: -120px 0 0 -120px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+      rgba(255, 252, 235, 1)    0%,
+      rgba(255, 235, 150, 0.75) 25%,
+      rgba(232, 184, 48, 0.35)  50%,
+      rgba(212, 160, 23, 0.1)   72%,
+      transparent 88%
+    );
+    transform: scale(0) translateZ(0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9998;
+    will-change: transform, opacity;
+  }
+  .intro-flash.is-flashing {
+    animation: flashBurst 850ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  @keyframes flashBurst {
+    0%   { transform: scale(0)    translateZ(0); opacity: 0; }
+    18%  { transform: scale(2.5)  translateZ(0); opacity: 1; }
+    55%  { transform: scale(8)    translateZ(0); opacity: 0.85; }
+    100% { transform: scale(16)   translateZ(0); opacity: 0; }
+  }
+
+  /* RAIOS DE LUZ — 6 raios (era 12), sem blur, sem mix-blend */
+  .intro-rays-burst {
+    position: fixed;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    pointer-events: none;
+    z-index: 9997;
+  }
+  .intro-rays-burst span {
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100vh;
+    background: linear-gradient(180deg,
+      rgba(255, 240, 180, 0.85) 0%,
+      rgba(255, 220, 130, 0.35) 38%,
+      transparent 80%);
+    transform-origin: top center;
+    transform: translate(-50%, 0) rotate(var(--r, 0deg)) scaleY(0) translateZ(0);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .intro-rays-burst.is-bursting span {
+    animation: raySpan 750ms cubic-bezier(0.3, 0, 0.4, 1) forwards;
+  }
+  .intro-rays-burst span:nth-child(1) { --r: 0deg;   }
+  .intro-rays-burst span:nth-child(2) { --r: 60deg;  }
+  .intro-rays-burst span:nth-child(3) { --r: 120deg; }
+  .intro-rays-burst span:nth-child(4) { --r: 180deg; }
+  .intro-rays-burst span:nth-child(5) { --r: 240deg; }
+  .intro-rays-burst span:nth-child(6) { --r: 300deg; }
+
+  @keyframes raySpan {
+    0%   { opacity: 0;   transform: translate(-50%, 0) rotate(var(--r)) scaleY(0) translateZ(0); }
+    18%  { opacity: 0.85; }
+    100% { opacity: 0;   transform: translate(-50%, 0) rotate(var(--r)) scaleY(1) translateZ(0); }
+  }
+
+  /* PAUSAR ANIMAÇÕES DO HERO ENQUANTO INTRO ESTÁ ATIVA — libera GPU */
+  body.intro-active .hero-logo-wrap,
+  body.intro-active .hero-logo,
+  body.intro-active .logo-rays,
+  body.intro-active .logo-rings span,
+  body.intro-active .logo-sparks span,
+  body.intro-active .logo-shine {
+    animation-play-state: paused;
+  }
+
+  .intro-logo-wrap {
+    position: relative;
+    display: inline-block;
+    opacity: 0;
+    animation: introEntry 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    transition:
+      transform 850ms cubic-bezier(0.5, 0, 0.2, 1),
+      filter 700ms,
+      opacity 700ms;
+  }
+
+  /* Halo grande atrás do logo na intro */
+  .intro-logo-wrap::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 200%; height: 200%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle,
+      rgba(212, 160, 23, 0.55) 0%,
+      rgba(212, 160, 23, 0.18) 28%,
+      rgba(212, 160, 23, 0.05) 52%,
+      transparent 75%);
+    border-radius: 50%;
+    z-index: 0;
+    animation: logoHalo 5s ease-in-out infinite;
+    pointer-events: none;
+    filter: blur(14px);
+  }
+
+  .intro-logo {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: clamp(280px, 48vw, 660px);
+    height: auto;
+    animation: logoFloat 7s ease-in-out infinite;
+    filter:
+      drop-shadow(0 30px 60px rgba(212, 160, 23, 0.5))
+      drop-shadow(0 0 36px rgba(212, 160, 23, 0.3));
+  }
+
+  /* Shine no logo da intro — mais frequente porque é o foco único */
+  .intro-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      112deg,
+      transparent 32%,
+      rgba(255, 250, 230, 0)    40%,
+      rgba(255, 252, 235, 1)    48%,
+      rgba(255, 240, 180, 0.8)  52%,
+      rgba(255, 230, 150, 0.35) 56%,
+      rgba(255, 250, 230, 0)    63%,
+      transparent 72%
+    );
+    background-size: 260% 260%;
+    background-position: -160% 50%;
+    -webkit-mask-image: url('logo.png');
+            mask-image: url('logo.png');
+    -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+            mask-size: contain;
+    -webkit-mask-position: center;
+            mask-position: center;
+    mix-blend-mode: screen;
+    opacity: 0;
+    animation: logoShine 4.5s ease-in-out 1.6s infinite;
+  }
+
+  /* Hint "Clique para entrar" */
+  .intro-hint {
+    position: absolute;
+    bottom: 9vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: rgba(212, 160, 23, 0.65);
+    opacity: 0;
+    animation:
+      introHintAppear 900ms ease-out 1.8s forwards,
+      hintPulse 2.4s ease-in-out 2.8s infinite;
+    transition: color var(--transition), opacity 600ms ease, transform 600ms ease;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .intro-hint::before,
+  .intro-hint::after {
+    content: '';
+    display: inline-block;
+    width: 36px;
+    height: 0.5px;
+    background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.55), transparent);
+  }
+
+  /* Hover: logo reage sutilmente */
+  .intro-gate:hover .intro-logo-wrap {
+    transform: scale(1.035);
+    transition: transform 450ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .intro-gate:hover .intro-hint {
+    color: var(--sg-gold-300);
+  }
+  .intro-gate:hover .intro-hint::before,
+  .intro-gate:hover .intro-hint::after {
+    background: linear-gradient(90deg, transparent, rgba(240, 203, 106, 0.8), transparent);
+  }
+
+  /* Foco para acessibilidade (Tab + Enter) */
+  .intro-gate:focus-visible {
+    outline: none;
+  }
+  .intro-gate:focus-visible .intro-logo-wrap {
+    transform: scale(1.04);
+  }
+
+  @keyframes introEntry {
+    0% {
+      opacity: 0;
+      transform: scale(0.55) translateY(-30px);
+      filter: blur(10px);
+    }
+    60% { opacity: 1; filter: blur(1px); }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+  }
+  @keyframes introHintAppear {
+    to { opacity: 1; }
+  }
+  @keyframes hintPulse {
+    0%, 100% { opacity: 0.5; }
+    50%      { opacity: 1; }
+  }
+
+  @media (max-width: 720px) {
+    .intro-hint { font-size: 11px; gap: 12px; bottom: 6vh; }
+    .intro-hint::before, .intro-hint::after { width: 24px; }
+  }
+
+  /* ─────────────────────────────────────────────────────
+     RESET
+  ───────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    color: #fff;
+    background: var(--sg-black);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; }
+  img { display: block; max-width: 100%; }
+
+  ::selection { background: var(--sg-gold-500); color: var(--sg-black); }
+
+  .container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--space-2xl);
+  }
+
+  /* ─────────────────────────────────────────────────────
+     UTILITÁRIOS DE ANIMAÇÃO (IntersectionObserver)
+  ───────────────────────────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+  }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+  }
+  .reveal-left.is-visible { opacity: 1; transform: translateX(0); }
+
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 900ms ease, transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .reveal-scale.is-visible { opacity: 1; transform: scale(1); }
+
+  /* Stagger delays */
+  .stagger-1 { transition-delay: 80ms; }
+  .stagger-2 { transition-delay: 160ms; }
+  .stagger-3 { transition-delay: 240ms; }
+  .stagger-4 { transition-delay: 320ms; }
+  .stagger-5 { transition-delay: 400ms; }
+  .stagger-6 { transition-delay: 480ms; }
+
+  /* ─────────────────────────────────────────────────────
+     TIPOGRAFIA
+  ───────────────────────────────────────────────────── */
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(212, 160, 23, 0.6);
+  }
+
+  .display-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6.4vw, 76px);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    color: var(--sg-gold-400);
+  }
+  .display-title em {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--sg-gold-500);
+  }
+
+  .h1 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4.5vw, 48px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .h1 em { font-style: italic; color: var(--sg-gold-500); font-weight: 600; }
+
+  .h2 {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .body-lg {
+    font-size: 16px;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.5);
+    max-width: 560px;
+  }
+
+  .body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* ─────────────────────────────────────────────────────
+     BOTÕES (do Design System)
+  ───────────────────────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .btn:hover { transform: translateY(-1px); }
+
+  .btn-primary { background: var(--sg-gold-500); color: var(--sg-black); }
+  .btn-primary:hover { background: var(--sg-gold-400); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--sg-gold-400);
+    border: 1px solid rgba(212, 160, 23, 0.4);
+  }
+  .btn-secondary:hover { border-color: var(--sg-gold-500); background: rgba(212, 160, 23, 0.05); }
+
+  .btn-ghost-dark {
+    background: transparent;
+    color: var(--sg-dark-gray);
+    border: 0.5px solid #CCC;
+  }
+  .btn-ghost-dark:hover { border-color: #999; }
+
+  .btn-lg { font-size: 14px; padding: 17px 36px; }
+
+  /* ─────────────────────────────────────────────────────
+     NAVBAR
+  ───────────────────────────────────────────────────── */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 0;
+    background: transparent;
+    transition: transform 300ms ease, background 300ms ease, backdrop-filter 300ms ease, padding 300ms ease;
+  }
+  .navbar.is-scrolled {
+    background: rgba(8, 8, 8, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 14px 0;
+    border-bottom: 0.5px solid rgba(212, 160, 23, 0.1);
+  }
+  .navbar.is-hidden { transform: translateY(-100%); }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--sg-gold-400);
+    letter-spacing: 0.02em;
+    transition: opacity var(--transition);
+  }
+  .nav-logo:hover { opacity: 0.85; }
+  .nav-logo img {
+    height: 44px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 2px 6px rgba(212, 160, 23, 0.25));
+  }
+
+  .nav-links {
+    display: flex;
+    gap: var(--space-xl);
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.04em;
+    transition: color var(--transition);
+    position: relative;
+    padding: 4px 0;
+  }
+  .nav-links a:hover { color: var(--sg-gold-400); }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--sg-gold-500);
+    transition: width var(--transition);
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    font-size: 12px;
+    padding: 10px 20px;
+  }
+
+  .nav-toggle {
+    display: none;
+    color: var(--sg-gold-400);
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  /* ─────────────────────────────────────────────────────
+     HERO
+  ───────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    background: var(--sg-black);
+    padding: 140px 0 110px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Logo no Hero — Modo CHAMATIVO MÁXIMO
+     Stack de efeitos para reter o olho:
+     1. .hero-logo-parallax  → tilt 3D refinado
+     2. .hero-logo-wrap      → container, entrada explosiva
+     3. .logo-rays           → raios cônicos dourados girando atrás (god rays)
+     4. .logo-rings          → 3 anéis expandindo em loop
+     5. .logo-sparks         → partículas douradas subindo continuamente
+     6. .hero-logo           → flutuação + halo via drop-shadow
+     7. .logo-shine          → varredura de luz dourada mascarada (2x mais frequente) */
+
+  .hero-logo-parallax {
+    --mx: 0;
+    --my: 0;
+    display: inline-block;
+    margin-bottom: var(--space-xl);
+    transform-style: preserve-3d;
+    transition: transform 800ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform:
+      perspective(1200px)
+      rotateY(calc(var(--mx) * 6deg))
+      rotateX(calc(var(--my) * -4deg));
+  }
+  .hero-logo-wrap {
+    position: relative;
+    display: inline-block;
+    transform-style: preserve-3d;
+    opacity: 0;
+    animation: logoEntry 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  }
+
+  /* Halo principal — intensificado, dá sensação de logo emitindo luz */
+  .hero-logo-wrap::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 180%; height: 180%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle,
+      rgba(255, 220, 120, 0.45) 0%,
+      rgba(212, 160, 23, 0.22) 22%,
+      rgba(212, 160, 23, 0.08) 45%,
+      transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    animation: logoHalo 5s ease-in-out infinite;
+    pointer-events: none;
+    filter: blur(12px);
+  }
+  /* Halo secundário menor e mais quente — "núcleo brilhante" */
+  .hero-logo-wrap::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 95%; height: 95%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle,
+      rgba(255, 240, 180, 0.35) 0%,
+      rgba(255, 220, 120, 0.15) 30%,
+      transparent 60%);
+    border-radius: 50%;
+    z-index: 0;
+    animation: logoHaloCore 3.5s ease-in-out infinite;
+    pointer-events: none;
+    filter: blur(20px);
+  }
+
+  /* (Os raios cônicos foram removidos — logo agora "brilha" via shimmer + halo) */
+
+  /* ANÉIS EXPANSIVOS — apenas 2, mais lentos */
+  .logo-rings {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 100%; height: 100%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .logo-rings span {
+    position: absolute;
+    top: 50%; left: 50%;
+    border: 1px solid rgba(212, 160, 23, 0.45);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    will-change: width, height, opacity;
+  }
+  .logo-rings span:nth-child(1) { animation: ringExpand 5.5s ease-out 0s   infinite; }
+  .logo-rings span:nth-child(2) { animation: ringExpand 5.5s ease-out 2.7s infinite; }
+  /* 3º anel fica oculto para reduzir ruído visual */
+  .logo-rings span:nth-child(3) { display: none; }
+
+  /* PARTÍCULAS DOURADAS — reduzidas de 12 → 6, menores, menos brilhantes */
+  .logo-sparks {
+    position: absolute;
+    inset: -8% -10% -8% -10%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .logo-sparks span {
+    position: absolute;
+    width: 3px; height: 3px;
+    bottom: 0;
+    background: radial-gradient(circle, rgba(255, 240, 180, 0.95) 0%, rgba(212, 160, 23, 0.6) 50%, transparent 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(255, 220, 130, 0.5);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  /* 6 partículas ativas — esparsas e lentas */
+  .logo-sparks span:nth-child(1)  { left: 8%;  animation: sparkRise 6.5s linear 0s    infinite; }
+  .logo-sparks span:nth-child(3)  { left: 28%; animation: sparkRise 6.0s linear 2.0s  infinite; }
+  .logo-sparks span:nth-child(5)  { left: 48%; animation: sparkRise 6.8s linear 0.8s  infinite; }
+  .logo-sparks span:nth-child(7)  { left: 68%; animation: sparkRise 6.2s linear 3.0s  infinite; width: 4px; height: 4px; }
+  .logo-sparks span:nth-child(9)  { left: 84%; animation: sparkRise 7.0s linear 1.5s  infinite; }
+  .logo-sparks span:nth-child(11) { left: 95%; animation: sparkRise 6.4s linear 4.0s  infinite; }
+  /* Demais partículas ficam ocultas para suavizar */
+  .logo-sparks span:nth-child(2),
+  .logo-sparks span:nth-child(4),
+  .logo-sparks span:nth-child(6),
+  .logo-sparks span:nth-child(8),
+  .logo-sparks span:nth-child(10),
+  .logo-sparks span:nth-child(12) { display: none; }
+
+  .hero-logo {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: clamp(280px, 44vw, 580px);
+    height: auto;
+    animation:
+      logoFloat 7s ease-in-out infinite,
+      logoShimmer 4.5s ease-in-out infinite;
+    will-change: transform, filter;
+  }
+
+  /* SHINE SWEEP — frequência média (6s), intensidade reduzida */
+  .logo-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      112deg,
+      transparent 32%,
+      rgba(255, 250, 230, 0)    40%,
+      rgba(255, 252, 235, 0.95) 48%,
+      rgba(255, 240, 180, 0.7)  52%,
+      rgba(255, 230, 150, 0.3)  56%,
+      rgba(255, 250, 230, 0)    63%,
+      transparent 72%
+    );
+    background-size: 260% 260%;
+    background-position: -160% 50%;
+    -webkit-mask-image: url('logo.png');
+            mask-image: url('logo.png');
+    -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+            mask-size: contain;
+    -webkit-mask-position: center;
+            mask-position: center;
+    mix-blend-mode: screen;
+    opacity: 0;
+    animation: logoShine 6s ease-in-out 1.6s infinite;
+  }
+
+  /* ─── KEYFRAMES ──────────────────────────────────── */
+
+  /* Entrada: scale + blur (removida a rotação infantil) */
+  @keyframes logoEntry {
+    0% {
+      opacity: 0;
+      transform: scale(0.6) translateY(-35px);
+      filter: blur(8px);
+    }
+    60% { opacity: 1; filter: blur(1px); }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Float sutil — só dá vida */
+  @keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  /* Halo principal: pulso visível, mais quente */
+  @keyframes logoHalo {
+    0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
+    50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.2); }
+  }
+
+  /* Halo núcleo (mais quente, mais perto do logo) */
+  @keyframes logoHaloCore {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.15); }
+  }
+
+  /* Shimmer: brilho próprio do logo — alterna entre intensidades de drop-shadow + brightness */
+  @keyframes logoShimmer {
+    0%, 100% {
+      filter:
+        drop-shadow(0 22px 44px rgba(212, 160, 23, 0.38))
+        drop-shadow(0 0 28px rgba(212, 160, 23, 0.22))
+        brightness(1);
+    }
+    50% {
+      filter:
+        drop-shadow(0 24px 56px rgba(255, 220, 120, 0.55))
+        drop-shadow(0 0 44px rgba(255, 220, 120, 0.4))
+        brightness(1.12);
+    }
+  }
+
+  /* Anéis expandindo — mais sutis */
+  @keyframes ringExpand {
+    0%   { width: 40%; height: 40%; opacity: 0; border-width: 1.5px; }
+    15%  { opacity: 0.6; }
+    100% { width: 210%; height: 210%; opacity: 0; border-width: 0.5px; }
+  }
+
+  /* Sparks subindo devagar */
+  @keyframes sparkRise {
+    0%   { opacity: 0; transform: translateY(20px) scale(0.3); }
+    12%  { opacity: 0.8; transform: translateY(0) scale(1); }
+    90%  { opacity: 0.5; }
+    100% { opacity: 0; transform: translateY(-220px) scale(0.4); }
+  }
+
+  /* Shine: sweep em 1.8s do ciclo de 6s → 4s de descanso */
+  @keyframes logoShine {
+    0%   { background-position: -160% 50%; opacity: 0; }
+    5%   { opacity: 1; }
+    30%  { background-position: 260% 50%;  opacity: 1; }
+    36%  { opacity: 0; }
+    100% { background-position: 260% 50%;  opacity: 0; }
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 160, 23, 0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.3), transparent);
+  }
+
+  .hero-eyebrow { margin-bottom: var(--space-md); }
+
+  .hero-title {
+    margin-bottom: var(--space-lg);
+    max-width: 18ch;
+    font-size: clamp(34px, 5vw, 58px);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto var(--space-xl);
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .hero-scroll-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(212, 160, 23, 0.5);
+  }
+  .hero-scroll-indicator .line {
+    display: inline-block;
+    width: 60px;
+    height: 1px;
+    background: var(--sg-gold-500);
+    animation: pulseLine 2.4s ease-in-out infinite;
+  }
+  @keyframes pulseLine {
+    0%, 100% { opacity: 0.4; transform: scaleX(0.8); }
+    50%      { opacity: 1; transform: scaleX(1); }
+  }
+
+  /* ─────────────────────────────────────────────────────
+     SEÇÃO 03 — NÚMEROS
+  ───────────────────────────────────────────────────── */
+  .numbers {
+    background: var(--sg-black-2);
+    padding: var(--space-3xl) 0;
+    border-top: 0.5px solid rgba(212, 160, 23, 0.08);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: var(--space-xl);
+  }
+  .section-head .num {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sg-gold-500);
+  }
+  .section-head .label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+  }
+  .section-head .line {
+    flex: 1;
+    height: 0.5px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .section-head.dark .label { color: rgba(0, 0, 0, 0.4); }
+  .section-head.dark .line { background: rgba(0, 0, 0, 0.12); }
+
+  .numbers-intro {
+    margin-bottom: var(--space-2xl);
+  }
+  .numbers-intro .h1 {
+    color: #fff;
+    margin-bottom: var(--space-md);
+    max-width: 18ch;
+  }
+
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 0.5px solid rgba(212, 160, 23, 0.1);
+    border-bottom: 0.5px solid rgba(212, 160, 23, 0.1);
+  }
+  .number-item {
+    padding: var(--space-xl) var(--space-lg);
+    border-right: 0.5px solid rgba(255, 255, 255, 0.06);
+    position: relative;
+  }
+  .number-item:last-child { border-right: none; }
+
+  .number-value {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 8vw, 88px);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--sg-gold-400);
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-sm);
+  }
+  .number-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+  }
+
+  /* ─────────────────────────────────────────────────────
+     SEÇÃO 04 — SOBRE (cream)
+  ───────────────────────────────────────────────────── */
+  .about {
+    background: var(--sg-cream);
+    color: var(--sg-black);
+    padding: var(--space-3xl) 0;
+    position: relative;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+
+  .about-title {
+    color: var(--sg-black);
+    margin-bottom: var(--space-md);
+  }
+  .about-title em { color: var(--sg-gold-700); }
+
+  .about-eyebrow {
+    color: var(--sg-gold-700);
+    margin-bottom: var(--space-md);
+  }
+
+  .about-body p {
+    font-size: 16px;
+    color: rgba(0, 0, 0, 0.65);
+    line-height: 1.8;
+    margin-bottom: var(--space-md);
+  }
+  .about-body p:last-child { color: rgba(0, 0, 0, 0.5); margin-bottom: 0; }
+
+  .about-decor {
+    position: relative;
+    padding-left: var(--space-lg);
+    border-left: 2px solid var(--sg-gold-500);
+  }
+
+  /* ─────────────────────────────────────────────────────
+     SEÇÃO 05 — SERVIÇOS
+  ───────────────────────────────────────────────────── */
+  .services {
+    background: var(--sg-black);
+    padding: var(--space-3xl) 0;
+  }
+
+  .services-intro {
+    margin-bottom: var(--space-2xl);
+    max-width: 720px;
+  }
+  .services-intro .h1 {
+    color: #fff;
+    margin-bottom: var(--space-md);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+  .service-card {
+    background: rgba(255, 255, 255, 0.015);
+    border: 0.5px solid rgba(212, 160, 23, 0.15);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg) var(--space-lg);
+    transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.4), transparent);
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+  .service-card:hover {
+    border-color: rgba(212, 160, 23, 0.55);
+    background: rgba(212, 160, 23, 0.04);
+    transform: translateY(-3px);
+  }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-num {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--sg-gold-500);
+    margin-bottom: var(--space-md);
+    transition: transform var(--transition);
+  }
+  .service-card:hover .service-num { transform: scale(1.08); }
+
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: var(--space-sm);
+  }
+
+  .service-desc {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.65;
+  }
+
+  /* ─────────────────────────────────────────────────────
+     SEÇÃO 06 — PARA QUEM + DIFERENCIAIS (navy)
+  ───────────────────────────────────────────────────── */
+  .audience {
+    background: var(--sg-navy-900);
+    padding: var(--space-3xl) 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .audience::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 160, 23, 0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .audience-intro {
+    margin-bottom: var(--space-2xl);
+    max-width: 640px;
+  }
+  .audience-intro .h1 { color: #fff; margin-bottom: var(--space-md); }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .panel {
+    background: rgba(8, 8, 8, 0.4);
+    border: 0.5px solid rgba(212, 160, 23, 0.12);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+  }
+
+  .panel-eyebrow {
+    margin-bottom: var(--space-md);
+  }
+
+  .panel-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: var(--space-lg);
+  }
+  .panel-title em { color: var(--sg-gold-400); font-style: italic; }
+
+  .audience-list {
+    list-style: none;
+    position: relative;
+    padding-left: 28px;
+  }
+  .audience-list::before {
+    content: '';
+    position: absolute;
+    left: 5px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--sg-gold-500), rgba(212, 160, 23, 0.1));
+  }
+  .audience-list li {
+    position: relative;
+    margin-bottom: var(--space-lg);
+  }
+  .audience-list li:last-child { margin-bottom: 0; }
+  .audience-list li::before {
+    content: '';
+    position: absolute;
+    left: -26px; top: 8px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--sg-gold-500);
+    border: 2px solid var(--sg-navy-900);
+  }
+  .audience-list .label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(212, 160, 23, 0.6);
+    margin-bottom: 4px;
+  }
+  .audience-list .title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .audience-list .desc {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.6;
+  }
+
+  .differentials-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  .differentials-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .check {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(212, 160, 23, 0.15);
+    border: 0.5px solid rgba(212, 160, 23, 0.3);
+    color: var(--sg-gold-400);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .differentials-list .text {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+  }
+  .differentials-list .text strong { color: #fff; font-weight: 500; }
+
+  /* ─────────────────────────────────────────────────────
+     SEÇÃO 07 — CTA FINAL
+  ───────────────────────────────────────────────────── */
+  .cta-final {
+    background: var(--sg-black);
+    padding: var(--space-3xl) 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-final::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sg-gold-500), transparent);
+    transform-origin: center;
+  }
+  .cta-final::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 160, 23, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-inner {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-eyebrow {
+    margin-bottom: var(--space-md);
+  }
+
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5.6vw, 64px);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--sg-gold-400);
+    margin-bottom: var(--space-md);
+    letter-spacing: -0.01em;
+  }
+  .cta-title em { font-style: italic; color: var(--sg-gold-500); }
+
+  .cta-sub {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.7;
+    margin-bottom: var(--space-xl);
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-lg);
+  }
+
+  .cta-contact {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.04em;
+  }
+  .cta-contact span { color: rgba(212, 160, 23, 0.6); margin: 0 10px; }
+
+  /* ─────────────────────────────────────────────────────
+     RODAPÉ
+  ───────────────────────────────────────────────────── */
+  .footer {
+    background: #050505;
+    padding: var(--space-2xl) 0 var(--space-lg);
+    border-top: 0.5px solid rgba(212, 160, 23, 0.08);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-lg);
+  }
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--sg-gold-400);
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+  .footer-tag {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.32);
+    line-height: 1.7;
+    max-width: 340px;
+    margin-bottom: var(--space-md);
+  }
+  .footer-loc {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.04em;
+  }
+  .footer-col h4 {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.25);
+    margin-bottom: var(--space-md);
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 2;
+    transition: color var(--transition);
+  }
+  .footer-col a:hover { color: var(--sg-gold-400); }
+
+  .footer-bottom {
+    border-top: 0.5px solid rgba(255, 255, 255, 0.05);
+    padding-top: var(--space-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.02em;
+  }
+
+  /* ─────────────────────────────────────────────────────
+     FLOATING WHATSAPP
+  ───────────────────────────────────────────────────── */
+  .float-wa {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--sg-gold-500);
+    color: var(--sg-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(212, 160, 23, 0.4);
+    z-index: 90;
+    transition: transform var(--transition), background var(--transition);
+    animation: waPulse 2.4s ease-out infinite;
+  }
+  .float-wa:hover {
+    transform: scale(1.08);
+    background: var(--sg-gold-400);
+  }
+  @keyframes waPulse {
+    0%   { box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 0 0 rgba(212, 160, 23, 0.5); }
+    70%  { box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 0 18px rgba(212, 160, 23, 0); }
+    100% { box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 0 0 rgba(212, 160, 23, 0); }
+  }
+
+  /* ─────────────────────────────────────────────────────
+     RESPONSIVO
+  ───────────────────────────────────────────────────── */
+  @media (max-width: 960px) {
+    .container { padding: 0 var(--space-lg); }
+    .about-grid { grid-template-columns: 1fr; gap: var(--space-xl); }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .audience-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+  }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-toggle { display: block; }
+
+    .hero { padding: 140px 0 80px; min-height: auto; }
+    .hero-ctas { flex-direction: column; align-items: stretch; }
+    .hero-ctas .btn { width: 100%; }
+
+    .numbers-grid { grid-template-columns: 1fr; }
+    .number-item {
+      border-right: none;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+    }
+    .number-item:last-child { border-bottom: none; }
+
+    .services-grid { grid-template-columns: 1fr; }
+
+    .footer-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+    .panel { padding: var(--space-lg); }
+  }
+
+  /* Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .reveal, .reveal-left, .reveal-scale { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body class="intro-active">
+
+<!-- ═══════════════════════════════════════════════
+     INTRO GATE — Tela inicial: clique no logo para entrar
+═══════════════════════════════════════════════ -->
+<div class="intro-gate" id="introGate" role="button" tabindex="0" aria-label="Clique para entrar no site da SGil Contabilidade">
+  <div class="intro-logo-wrap">
+    <img src="logo.png" alt="SGil Contabilidade" class="intro-logo" />
+    <span class="intro-shine" aria-hidden="true"></span>
+  </div>
+  <div class="intro-hint">
+    <span>Clique para entrar</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════ -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#top" class="nav-logo" aria-label="SGil Contabilidade — início">
+      <img src="logo.png" alt="SGil Contabilidade" />
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#para-quem">Para Quem</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a href="https://wa.me/5547997493061" target="_blank" rel="noopener" class="btn btn-secondary nav-cta">
+      Falar com especialista
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 01 — HERO
+═══════════════════════════════════════════════ -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-logo-parallax" id="heroLogoParallax">
+      <div class="hero-logo-wrap">
+        <span class="logo-rings" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="logo-sparks" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <img src="logo.png" alt="SGil Contabilidade" class="hero-logo" />
+        <span class="logo-shine" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="hero-eyebrow eyebrow reveal">Balneário Camboriú · SC</div>
+    <h1 class="hero-title display-title reveal stagger-1">
+      Contabilidade<br>
+      que <em>economiza.</em><br>
+      Gestão que cresce.
+    </h1>
+    <p class="hero-sub reveal stagger-3">
+      Cuidamos dos números para você focar no que realmente importa: o seu negócio.
+    </p>
+    <div class="hero-ctas reveal stagger-4">
+      <a href="https://wa.me/5547997493061?text=Ol%C3%A1!%20Quero%20reduzir%20os%20impostos%20da%20minha%20empresa." target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+        Quero reduzir meus impostos →
+      </a>
+      <a href="#servicos" class="btn btn-secondary btn-lg">Conheça nossos serviços ↓</a>
+    </div>
+    <div class="hero-scroll-indicator reveal stagger-5">
+      <span class="line"></span>
+      <span>role para descobrir</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 02 — NÚMEROS
+═══════════════════════════════════════════════ -->
+<section class="numbers">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">02</span>
+      <span class="label">Prova Social — Os Números</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="numbers-intro reveal">
+      <div class="eyebrow" style="margin-bottom: var(--space-md);">Em 2 anos de atuação</div>
+      <h2 class="h1">
+        Números que<br><em>provam</em> o resultado.
+      </h2>
+    </div>
+
+    <div class="numbers-grid">
+      <div class="number-item reveal stagger-1">
+        <div class="number-value" data-count="100" data-suffix="+">0</div>
+        <div class="number-label">Empresas atendidas em Balneário Camboriú e região</div>
+      </div>
+      <div class="number-item reveal stagger-2">
+        <div class="number-value" data-count="40" data-prefix="R$ " data-suffix="k+">R$ 0</div>
+        <div class="number-label">Economizados em impostos para nossos clientes</div>
+      </div>
+      <div class="number-item reveal stagger-3">
+        <div class="number-value" data-count="2" data-suffix=" anos">0</div>
+        <div class="number-label">De expertise contábil local e dedicada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 03 — SOBRE (cream)
+═══════════════════════════════════════════════ -->
+<section class="about" id="sobre">
+  <div class="container">
+    <div class="section-head dark">
+      <span class="num">03</span>
+      <span class="label">Sobre a SG Contabilidade</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="about-eyebrow eyebrow" style="color: var(--sg-gold-700);">Quem Somos</div>
+        <h2 class="h1 about-title">
+          Contabilidade estratégica.<br>
+          Não <em>apenas</em> burocracia.
+        </h2>
+      </div>
+      <div class="about-decor reveal stagger-2">
+        <div class="about-body">
+          <p>
+            A SG Contabilidade nasceu com um propósito claro: ser o parceiro financeiro
+            que as empresas de Balneário Camboriú precisam. Atendemos MEIs, empresas do
+            Simples Nacional, Lucro Presumido e Lucro Real — com a mesma atenção,
+            independentemente do seu tamanho.
+          </p>
+          <p>
+            Aqui, cada centavo economizado no seu imposto é resultado de trabalho técnico,
+            planejamento e comprometimento real com o seu crescimento.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 04 — SERVIÇOS
+═══════════════════════════════════════════════ -->
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">04</span>
+      <span class="label">Serviços</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="services-intro reveal">
+      <div class="eyebrow" style="margin-bottom: var(--space-md);">O que fazemos por você</div>
+      <h2 class="h1">
+        Cada serviço é uma<br><em>solução concreta.</em>
+      </h2>
+      <p class="body-lg" style="margin-top: var(--space-md);">
+        Soluções completas para cada fase do seu negócio.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card reveal stagger-1">
+        <div class="service-num">01</div>
+        <h3 class="service-title">Abertura e Regularização</h3>
+        <p class="service-desc">Constituição, alterações societárias e regularização de CNPJs. Do zero ao operacional.</p>
+      </article>
+
+      <article class="service-card reveal stagger-2">
+        <div class="service-num">02</div>
+        <h3 class="service-title">Escrituração Fiscal</h3>
+        <p class="service-desc">Balancetes, DREs, obrigações acessórias e entrega de declarações dentro do prazo. Sem surpresas.</p>
+      </article>
+
+      <article class="service-card reveal stagger-3">
+        <div class="service-num">03</div>
+        <h3 class="service-title">Planejamento Tributário</h3>
+        <p class="service-desc">Analisamos o regime ideal para a sua empresa e encontramos oportunidades legais de redução de impostos.</p>
+      </article>
+
+      <article class="service-card reveal stagger-4">
+        <div class="service-num">04</div>
+        <h3 class="service-title">Departamento Pessoal</h3>
+        <p class="service-desc">Folha de pagamento, admissões, demissões, eSocial e tudo relacionado aos seus colaboradores.</p>
+      </article>
+
+      <article class="service-card reveal stagger-5">
+        <div class="service-num">05</div>
+        <h3 class="service-title">MEI e Simples Nacional</h3>
+        <p class="service-desc">Orientação completa para microempreendedores e empresas do Simples, com acompanhamento mensal.</p>
+      </article>
+
+      <article class="service-card reveal stagger-6">
+        <div class="service-num">06</div>
+        <h3 class="service-title">Lucro Presumido e Real</h3>
+        <p class="service-desc">Gestão contábil completa para empresas de médio e grande porte, incluindo apuração trimestral.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 05 — PARA QUEM + DIFERENCIAIS
+═══════════════════════════════════════════════ -->
+<section class="audience" id="para-quem">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">05</span>
+      <span class="label">Para Quem Atendemos + Diferenciais</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="audience-intro reveal">
+      <div class="eyebrow" style="margin-bottom: var(--space-md);">Seu negócio tem um lugar aqui</div>
+      <h2 class="h1">
+        Atendemos <em>cada porte</em><br>com a mesma dedicação.
+      </h2>
+    </div>
+
+    <div class="audience-grid">
+      <!-- Para Quem -->
+      <div class="panel reveal-left">
+        <div class="panel-eyebrow eyebrow">Para quem atendemos</div>
+        <h3 class="panel-title">Seu negócio tem<br>um <em>lugar aqui</em>.</h3>
+        <ul class="audience-list">
+          <li>
+            <div class="label">MEI</div>
+            <div class="title">Começando agora?</div>
+            <div class="desc">Te ajudamos a crescer com segurança e sem perder dinheiro.</div>
+          </li>
+          <li>
+            <div class="label">Simples Nacional</div>
+            <div class="title">Organização e economia.</div>
+            <div class="desc">Para prestadores de serviço e comércio que precisam de mais controle.</div>
+          </li>
+          <li>
+            <div class="label">Lucro Presumido</div>
+            <div class="title">Em expansão?</div>
+            <div class="desc">Controle e planejamento para empresas que exigem mais visão.</div>
+          </li>
+          <li>
+            <div class="label">Lucro Real</div>
+            <div class="title">Operações complexas.</div>
+            <div class="desc">Precisão e visão estratégica para grandes estruturas.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Diferenciais -->
+      <div class="panel reveal stagger-2">
+        <div class="panel-eyebrow eyebrow">Por que a SG?</div>
+        <h3 class="panel-title">Cinco razões que<br><em>fazem diferença</em>.</h3>
+        <ul class="differentials-list">
+          <li>
+            <span class="check">✓</span>
+            <span class="text"><strong>Atendimento personalizado</strong> — você fala com quem entende do seu segmento</span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span class="text"><strong>Respostas rápidas via WhatsApp</strong> — sem fila, sem demora</span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span class="text"><strong>Foco em economia tributária</strong> real e comprovada</span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span class="text"><strong>Localização estratégica</strong> em Balneário Camboriú</span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span class="text"><strong>Equipe atualizada</strong> com as mudanças da legislação brasileira</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 06 — CTA FINAL
+═══════════════════════════════════════════════ -->
+<section class="cta-final" id="contato">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">06</span>
+      <span class="label">Conversão</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="cta-inner">
+      <div class="cta-eyebrow eyebrow reveal">Deu para ver o quanto você pode economizar?</div>
+      <h2 class="cta-title reveal-scale">
+        Pronto para pagar<br>menos <em>imposto?</em>
+      </h2>
+      <p class="cta-sub reveal stagger-2">
+        Fale agora com a SG Contabilidade e descubra quanto sua empresa pode
+        economizar ainda esse mês.
+      </p>
+      <div class="cta-buttons reveal stagger-3">
+        <a href="https://wa.me/5547997493061?text=Ol%C3%A1!%20Quero%20saber%20quanto%20minha%20empresa%20pode%20economizar." target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+          Falar no WhatsApp
+        </a>
+        <a href="https://instagram.com/sgscontabilidade" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+          Seguir no Instagram
+        </a>
+      </div>
+      <div class="cta-contact reveal stagger-4">
+        (47) 99749-3061 <span>·</span> @sgscontabilidade
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 07 — RODAPÉ
+═══════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">SG Contabilidade</div>
+        <p class="footer-tag">
+          Contabilidade estratégica para empresas que querem crescer com segurança em Balneário Camboriú.
+        </p>
+        <div class="footer-loc">Balneário Camboriú, SC — Brasil</div>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5547997493061" target="_blank" rel="noopener">(47) 99749-3061</a></li>
+          <li><a href="https://instagram.com/sgscontabilidade" target="_blank" rel="noopener">@sgscontabilidade</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Abertura de Empresas</a></li>
+          <li><a href="#servicos">Planejamento Tributário</a></li>
+          <li><a href="#servicos">Departamento Pessoal</a></li>
+          <li><a href="#servicos">Escrituração Fiscal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 SG Contabilidade. Todos os direitos reservados.</div>
+      <div>Balneário Camboriú · SC · Brasil</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/5547997493061" target="_blank" rel="noopener" class="float-wa" aria-label="Falar no WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M20.52 3.48A11.94 11.94 0 0 0 12.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.27-1.65a11.93 11.93 0 0 0 5.76 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.46-8.4zM12.04 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.72.98.99-3.62-.23-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.86 9.86 0 0 1 2.9 7c0 5.46-4.44 9.86-9.93 9.86zm5.43-7.4c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.11 3.22 5.11 4.51.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.34z"/>
+  </svg>
+</a>
+
+<script>
+  /* ─────────────────────────────────────────────────────
+     0. INTRO GATE — saída cinematográfica
+        Sequência: charge → explode → flash + rays → revela página
+  ───────────────────────────────────────────────────── */
+  (function () {
+    const gate = document.getElementById('introGate');
+    if (!gate) return;
+
+    let dismissed = false;
+
+    function createBurstElements() {
+      // FLASH dourado radial expandindo
+      const flash = document.createElement('div');
+      flash.className = 'intro-flash';
+      document.body.appendChild(flash);
+
+      // 12 RAIOS DE LUZ disparando radialmente do centro
+      const raysBurst = document.createElement('div');
+      raysBurst.className = 'intro-rays-burst';
+      for (let i = 0; i < 12; i++) {
+        raysBurst.appendChild(document.createElement('span'));
+      }
+      document.body.appendChild(raysBurst);
+
+      // Trigger das animações na próxima frame
+      requestAnimationFrame(() => {
+        // Pequeno delay para o flash sincronizar com o pico do logoLaunch (~180ms)
+        setTimeout(() => {
+          flash.classList.add('is-flashing');
+          raysBurst.classList.add('is-bursting');
+        }, 160);
+      });
+
+      // Cleanup
+      setTimeout(() => { flash.remove(); raysBurst.remove(); }, 1400);
+    }
+
+    function dismiss() {
+      if (dismissed) return;
+      dismissed = true;
+
+      // Dispara o "warp speed"
+      createBurstElements();
+
+      // Marca o gate para a animação de saída
+      gate.classList.add('is-leaving');
+      document.body.classList.remove('intro-active');
+
+      // Remove totalmente após a sequência inteira
+      setTimeout(() => {
+        if (gate.parentNode) gate.parentNode.removeChild(gate);
+      }, 1300);
+    }
+
+    gate.addEventListener('click', dismiss);
+    gate.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+        e.preventDefault();
+        dismiss();
+      }
+    });
+
+    // Foco inicial para acessibilidade (Tab + Enter já funcionam)
+    requestAnimationFrame(() => gate.focus({ preventScroll: true }));
+  })();
+
+  /* ─────────────────────────────────────────────────────
+     1. NAVBAR — hide on scroll down, show on scroll up
+  ───────────────────────────────────────────────────── */
+  (function () {
+    const navbar = document.getElementById('navbar');
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    function onScroll() {
+      const y = window.scrollY;
+      if (y > 24) navbar.classList.add('is-scrolled');
+      else navbar.classList.remove('is-scrolled');
+
+      if (y > lastY && y > 200) navbar.classList.add('is-hidden');
+      else navbar.classList.remove('is-hidden');
+
+      lastY = y;
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(onScroll);
+        ticking = true;
+      }
+    }, { passive: true });
+  })();
+
+  /* ─────────────────────────────────────────────────────
+     2. REVEAL ON SCROLL — IntersectionObserver
+  ───────────────────────────────────────────────────── */
+  (function () {
+    const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-scale');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    els.forEach(el => io.observe(el));
+  })();
+
+  /* ─────────────────────────────────────────────────────
+     3. COUNTER ANIMATION (números na seção 02)
+  ───────────────────────────────────────────────────── */
+  (function () {
+    const counters = document.querySelectorAll('[data-count]');
+
+    function animateCount(el) {
+      const target = parseFloat(el.dataset.count);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const duration = 1500;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // ease-out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(target * eased);
+        el.textContent = prefix + current + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+        else el.textContent = prefix + target + suffix;
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    counters.forEach(c => io.observe(c));
+  })();
+
+  /* ─────────────────────────────────────────────────────
+     4. SMOOTH ANCHOR — fecha menu mobile, offset navbar
+  ───────────────────────────────────────────────────── */
+  (function () {
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href === '#' || href.length < 2) return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+  })();
+
+  /* ─────────────────────────────────────────────────────
+     5. LOGO PARALLAX 3D — segue o mouse no hero
+  ───────────────────────────────────────────────────── */
+  (function () {
+    const hero = document.querySelector('.hero');
+    const parallax = document.getElementById('heroLogoParallax');
+    if (!hero || !parallax) return;
+
+    // Respeita preferência de movimento reduzido
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    // Desativa em touch (sem mouse real)
+    const isTouch = window.matchMedia('(hover: none)').matches;
+    if (isTouch) return;
+
+    let targetMx = 0, targetMy = 0;
+    let currentMx = 0, currentMy = 0;
+    let raf;
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function loop() {
+      currentMx = lerp(currentMx, targetMx, 0.08);
+      currentMy = lerp(currentMy, targetMy, 0.08);
+      parallax.style.setProperty('--mx', currentMx.toFixed(3));
+      parallax.style.setProperty('--my', currentMy.toFixed(3));
+      if (Math.abs(currentMx - targetMx) > 0.001 || Math.abs(currentMy - targetMy) > 0.001) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        raf = null;
+      }
+    }
+
+    function onMove(e) {
+      const rect = hero.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width  - 0.5; // -0.5 → 0.5
+      const y = (e.clientY - rect.top)  / rect.height - 0.5;
+      targetMx = Math.max(-0.5, Math.min(0.5, x)) * 2; // -1 → 1
+      targetMy = Math.max(-0.5, Math.min(0.5, y)) * 2;
+      if (!raf) raf = requestAnimationFrame(loop);
+    }
+
+    function onLeave() {
+      targetMx = 0;
+      targetMy = 0;
+      if (!raf) raf = requestAnimationFrame(loop);
+    }
+
+    hero.addEventListener('mousemove', onMove, { passive: true });
+    hero.addEventListener('mouseleave', onLeave, { passive: true });
+  })();
+
+  /* ─────────────────────────────────────────────────────
+     6. MOBILE MENU TOGGLE (simples)
+  ───────────────────────────────────────────────────── */
+  (function () {
+    const toggle = document.querySelector('.nav-toggle');
+    const links  = document.querySelector('.nav-links');
+    if (!toggle || !links) return;
+    toggle.addEventListener('click', () => {
+      const isOpen = links.style.display === 'flex';
+      links.style.display = isOpen ? 'none' : 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'absolute';
+      links.style.top = '100%';
+      links.style.right = '0';
+      links.style.left = '0';
+      links.style.background = 'rgba(8,8,8,0.98)';
+      links.style.padding = '20px 24px';
+      links.style.borderBottom = '0.5px solid rgba(212,160,23,0.1)';
+      links.style.gap = '16px';
+    });
+  })();
+</script>
+
+</body>
+</html>

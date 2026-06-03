@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SG Contabilidade — Roteiro da Landing Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black:    #080808;
+    --gold:     #D4A017;
+    --gold-lt:  #E8B830;
+    --gold-dim: rgba(212,160,23,0.55);
+    --cream:    #F7F2E8;
+    --muted:    rgba(255,255,255,0.38);
+    --border:   rgba(212,160,23,0.15);
+    --navy:     #0D1B2E;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0E0E0E;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+  }
+
+  /* ── CAPA ─────────────────────────────────────── */
+  .cover {
+    background: var(--black);
+    padding: 80px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    bottom: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,160,23,0.06) 0%, transparent 65%);
+  }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .cover-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .cover-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    border: 0.5px solid var(--border);
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+  .cover-center { text-align: center; padding: 40px 0; }
+  .cover-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 20px;
+  }
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 68px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+  .cover-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.4);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 0.5px solid var(--border);
+    padding-top: 24px;
+  }
+  .cover-meta { font-size: 12px; color: rgba(255,255,255,0.25); }
+  .cover-meta span { color: rgba(255,255,255,0.5); }
+
+  /* ── FILOSOFIA ────────────────────────────────── */
+  .philosophy {
+    background: var(--navy);
+    padding: 64px 80px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .philosophy-title {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 24px;
+  }
+  .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; }
+  .philo-item {
+    padding: 24px 28px;
+    border-right: 0.5px solid rgba(255,255,255,0.07);
+  }
+  .philo-item:last-child { border-right: none; }
+  .philo-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .philo-label { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 0.04em; }
+  .philo-desc { font-size: 13px; color: rgba(255,255,255,0.28); margin-top: 6px; line-height: 1.55; }
+
+  /* ── SEÇÃO ────────────────────────────────────── */
+  .scene {
+    padding: 72px 80px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.05);
+    position: relative;
+  }
+  .scene-alt { background: #111; }
+  .scene-cream { background: var(--cream); }
+  .scene-dark { background: var(--black); }
+  .scene-navy { background: var(--navy); }
+
+  .scene-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .scene-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    min-width: 28px;
+  }
+  .scene-title-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+  .scene-title-label.dark-label { color: rgba(0,0,0,0.35); }
+  .scene-line { flex: 1; height: 0.5px; background: rgba(255,255,255,0.08); }
+  .scene-line.dark-line { background: rgba(0,0,0,0.12); }
+
+  /* ── BLOCO DE COPY ───────────────────────────── */
+  .copy-block { margin-bottom: 32px; }
+  .copy-intent {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .copy-intent::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 0.5px;
+    background: var(--gold-dim);
+  }
+  .copy-intent.dark-intent { color: rgba(139,93,0,0.7); }
+  .copy-intent.dark-intent::before { background: rgba(139,93,0,0.5); }
+
+  .copy-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .copy-headline.dark { color: var(--black); }
+  .copy-headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .copy-headline.dark em { color: var(--gold); }
+
+  .copy-body {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.75;
+    max-width: 560px;
+  }
+  .copy-body.dark { color: rgba(0,0,0,0.55); }
+
+  /* ── ANIMAÇÃO ────────────────────────────────── */
+  .anim-block {
+    background: rgba(255,255,255,0.03);
+    border: 0.5px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 12px;
+  }
+  .anim-block.gold-border { border-color: var(--border); }
+  .anim-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .tag-anim { background: rgba(212,160,23,0.1); color: var(--gold-dim); }
+  .tag-copy { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.45); }
+  .tag-visual { background: rgba(30,48,85,0.6); color: rgba(160,190,230,0.7); }
+  .tag-interaction { background: rgba(26,107,60,0.2); color: rgba(80,200,130,0.7); }
+  .tag-transition { background: rgba(139,26,26,0.2); color: rgba(220,100,100,0.7); }
+
+  .anim-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.65;
+  }
+  .anim-text strong { color: #fff; font-weight: 500; }
+  .anim-text code {
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--gold);
+    background: rgba(212,160,23,0.08);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+
+  .anim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .anim-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  /* ── COPY CARD ───────────────────────────────── */
+  .copy-card {
+    background: var(--black);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 16px;
+  }
+  .copy-card-light {
+    background: #fff;
+    border: 0.5px solid rgba(0,0,0,0.08);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 16px;
+  }
+
+  .copy-screen {
+    border-left: 2px solid var(--gold);
+    padding-left: 20px;
+    margin-bottom: 20px;
+  }
+  .copy-screen-label {
+    font-size: 10px;
+    color: var(--gold-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .copy-screen-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .copy-screen-text em { font-style: italic; color: var(--gold-lt); }
+
+  /* ── TWO COL ─────────────────────────────────── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  /* ── SEPARADOR ───────────────────────────────── */
+  .sep {
+    height: 0.5px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    margin: 40px 0;
+  }
+  .sep.dark { background: linear-gradient(90deg, transparent, rgba(0,0,0,0.15), transparent); }
+
+  /* ── NOTA ────────────────────────────────────── */
+  .note {
+    background: rgba(212,160,23,0.05);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+    margin-top: 16px;
+  }
+  .note strong { color: var(--gold-dim); }
+  .note.dark-note {
+    background: rgba(139,93,0,0.06);
+    color: rgba(0,0,0,0.5);
+  }
+  .note.dark-note strong { color: var(--gold); }
+
+  /* ── TIMELINE ────────────────────────────────── */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--gold), rgba(212,160,23,0.1));
+  }
+  .tl-item { position: relative; margin-bottom: 28px; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -27px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid #0E0E0E;
+  }
+  .tl-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .tl-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+  /* ── PILL ────────────────────────────────────── */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill {
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 0.5px solid;
+  }
+  .pill-gold { border-color: rgba(212,160,23,0.3); color: var(--gold-dim); }
+  .pill-white { border-color: rgba(255,255,255,0.12); color: rgba(255,255,255,0.45); }
+
+  /* ── PRINT ───────────────────────────────────── */
+  @media print {
+    body { background: #fff; color: #000; }
+    .cover { background: #fff; min-height: auto; }
+    .cover-title { color: #8A5D00; font-size: 48px; }
+    .cover-sub { color: #555; }
+    .cover-label { border-color: #ccc; color: #8A5D00; }
+    .scene-alt, .scene-navy, .scene-dark { background: #f5f5f0; }
+    .scene-cream { background: #fff; }
+  }
+
+  @media (max-width: 800px) {
+    .cover { padding: 40px 24px; }
+    .cover-title { font-size: 42px; }
+    .scene { padding: 48px 24px; }
+    .philosophy { padding: 40px 24px; }
+    .philosophy-grid, .anim-grid, .two-col, .three-col { grid-template-columns: 1fr; }
+    .anim-grid-3 { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-logo">SG Contabilidade</div>
+    <div class="cover-label">Roteiro · Landing Page · v1.0</div>
+  </div>
+  <div class="cover-center">
+    <div class="cover-eyebrow">Inspirado na filosofia resn.co.nz</div>
+    <div class="cover-title">Roteiro<br>da Landing Page</div>
+    <div class="cover-sub">Guia narrativo e técnico completo: copy, animações, transições e intenção emocional de cada seção.</div>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-meta"><span>8 seções</span> · do Hero ao Rodapé</div>
+    <div class="cover-meta"><span>Filosofia:</span> Uma ideia por tela. Impacto antes de informação.</div>
+    <div class="cover-meta"><span>Paleta:</span> Preto · Ouro · Creme</div>
+  </div>
+</div>
+
+<!-- FILOSOFIA BASE -->
+<div class="philosophy">
+  <div class="philosophy-title">Princípios extraídos do resn.co.nz aplicados à SG</div>
+  <div class="philosophy-grid">
+    <div class="philo-item">
+      <div class="philo-num">01</div>
+      <div class="philo-label">Uma ideia por tela</div>
+      <div class="philo-desc">Cada seção carrega um único argumento. O scroll é a narrativa — não enfraquece o impacto espalhando mensagens.</div>
+    </div>
+    <div class="philo-item">
+      <div class="philo-num">02</div>
+      <div class="philo-label">Silêncio que vende</div>
+      <div class="philo-desc">Espaço negativo generoso faz o conteúdo respirar e comunicar autoridade. Menos texto = mais atenção por palavra.</div>
+    </div>
+    <div class="philo-item">
+      <div class="philo-num">03</div>
+      <div class="philo-label">Movimento com propósito</div>
+      <div class="philo-desc">Cada animação tem uma razão: revelar, guiar ou surpreender. Nunca decorativo. O ouro entra em cena nos momentos-chave.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 01 — NAVBAR
+════════════════════════════════════════════════ -->
+<div class="scene scene-dark">
+  <div class="scene-header">
+    <span class="scene-num">01</span>
+    <span class="scene-title-label">Navegação</span>
+    <span class="scene-line"></span>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="copy-block">
+        <div class="copy-intent">Intenção emocional</div>
+        <div class="copy-headline" style="font-size:28px;">Invisível mas<br><em>presente</em></div>
+        <div class="copy-body" style="font-size:13px;">A navbar existe para orientar, não para distrair. Deve desaparecer no scroll e reaparecer quando o usuário precisa. Como um bom contador: discreto até ser necessário.</div>
+      </div>
+    </div>
+    <div>
+      <div class="copy-card">
+        <div class="copy-screen">
+          <div class="copy-screen-label">Conteúdo da Navbar</div>
+          <div class="copy-screen-text">SG</div>
+        </div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.35); margin-bottom:16px;">Logo à esquerda · Links centrais · CTA à direita</div>
+        <div class="anim-block" style="padding:14px 16px;">
+          <div class="anim-tag tag-copy">Links de Navegação</div>
+          <div class="anim-text">Início · Serviços · Sobre · Contato</div>
+        </div>
+        <div class="anim-block" style="padding:14px 16px;">
+          <div class="anim-tag tag-copy">CTA Navbar</div>
+          <div class="anim-text"><strong>Falar com especialista</strong> — botão outline ouro</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="anim-grid" style="margin-top:8px;">
+    <div class="anim-block">
+      <div class="anim-tag tag-anim">Animação · Entrada</div>
+      <div class="anim-text">Navbar entra com <code>fade-in</code> de 0 → 1 em <code>600ms</code> após o load. Logo e links surgem com <code>stagger delay</code> de 80ms cada.</div>
+    </div>
+    <div class="anim-block">
+      <div class="anim-tag tag-interaction">Scroll Behavior</div>
+      <div class="anim-text">Ao scrollar para baixo: <code>translateY(-100%)</code> em 300ms. Ao scrollar para cima: retorna com <code>translateY(0)</code>. Background passa de transparente para <code>rgba(8,8,8,0.95)</code> com <code>backdrop-filter: blur(12px)</code>.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 02 — HERO
+════════════════════════════════════════════════ -->
+<div class="scene scene-dark">
+  <div class="scene-header">
+    <span class="scene-num">02</span>
+    <span class="scene-title-label">Hero — Impacto Total</span>
+    <span class="scene-line"></span>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-intent">Intenção emocional</div>
+    <div class="copy-headline">O visitante para.<br>Respira.<br><em>E entende tudo</em> em 3 segundos.</div>
+    <div class="copy-body">Esse é o momento mais importante da página. O hero precisa comunicar autoridade imediatamente. Sem explicação — apenas peso. Como o resn.co.nz: a primeira tela é uma declaração, não uma apresentação.</div>
+  </div>
+
+  <div class="sep"></div>
+
+  <div class="copy-card">
+    <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:20px;">Copy Final — Hero</div>
+
+    <div class="copy-screen">
+      <div class="copy-screen-label">Eyebrow (linha de entrada)</div>
+      <div class="copy-screen-text" style="font-size:14px; font-family:'DM Sans',sans-serif; font-weight:400; color:rgba(212,160,23,0.6); letter-spacing:0.14em; text-transform:uppercase;">Balneário Camboriú · SC</div>
+    </div>
+
+    <div class="copy-screen">
+      <div class="copy-screen-label">Headline Principal</div>
+      <div class="copy-screen-text">Contabilidade<br>que <em>economiza.</em><br>Gestão que cresce.</div>
+    </div>
+
+    <div class="copy-screen">
+      <div class="copy-screen-label">Subtítulo</div>
+      <div class="copy-screen-text" style="font-size:16px; font-family:'DM Sans',sans-serif; font-weight:400; color:rgba(255,255,255,0.45);">Cuidamos dos números para você focar<br>no que realmente importa: o seu negócio.</div>
+    </div>
+
+    <div class="copy-screen" style="border-left-color:rgba(255,255,255,0.15);">
+      <div class="copy-screen-label">CTAs</div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+        <div style="background:var(--gold); color:var(--black); font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:12px 24px; border-radius:4px;">📲 Falar no WhatsApp</div>
+        <div style="border:0.5px solid rgba(212,160,23,0.35); color:rgba(212,160,23,0.7); font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:12px 24px; border-radius:4px;">Conhecer Serviços ↓</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Decisão de design (inspirado no resn):</strong> A headline ocupa 65% da altura da tela. Fundo 100% preto. A palavra "economiza" recebe a cor ouro e ligeiro itálico — ela é o argumento central, precisa brilhar. Nenhuma imagem de fundo: o vazio é intencional.
+  </div>
+
+  <div class="sep"></div>
+
+  <div class="anim-grid anim-grid-3">
+    <div class="anim-block gold-border">
+      <div class="anim-tag tag-anim">Entrada · Headline</div>
+      <div class="anim-text">Cada linha da headline entra com <code>translateY(40px)</code> → <code>0</code> e <code>opacity 0→1</code>. Stagger de <code>120ms</code> entre as 3 linhas. Duração: <code>900ms ease-out</code>.</div>
+    </div>
+    <div class="anim-block">
+      <div class="anim-tag tag-anim">Entrada · Subtítulo</div>
+      <div class="anim-text">Surge após as 3 linhas da headline com delay de <code>500ms</code>. <code>opacity 0→1</code> em <code>700ms</code>. Sem translação — apenas dissolve.</div>
+    </div>
+    <div class="anim-block">
+      <div class="anim-tag tag-anim">Entrada · CTAs</div>
+      <div class="anim-text">Aparecem por último com delay de <code>800ms</code>. Ambos sobem juntos (<code>translateY(20px)→0</code>) com <code>stagger de 80ms</code>.</div>
+    </div>
+    <div class="anim-block">
+      <div class="anim-tag tag-visual">Detalhe Visual</div>
+      <div class="anim-text">Uma linha horizontal dourada (<code>1px</code>, 60px de largura) pulsa suavemente abaixo dos CTAs — indicador de scroll. <code>opacity: 0.4→1</code> em loop de <code>2s</code>.</div>
+    </div>
+    <div class="anim-block">
+      <div class="anim-tag tag-interaction">Cursor</div>
+      <div class="anim-text">Cursor customizado: pequeno círculo dourado (<code>12px</code>) que segue o mouse com leve inércia. Nos CTAs, expande para <code>40px</code>.</div>
+    </div>
+    <div class="anim-block">
+      <div class="anim-tag tag-transition">Parallax</div>
+      <div class="anim-text">A headline se move <code>0.15x</code> mais lenta que o scroll — efeito de profundidade sutil que indica que há mais conteúdo abaixo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 03 — NÚMEROS (PROVA SOCIAL)
+════════════════════════════════════════════════ -->
+<div class="scene scene-alt">
+  <div class="scene-header">
+    <span class="scene-num">03</span>
+    <span class="scene-title-label">Prova Social — Os Números</span>
+    <span class="scene-line"></span>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-intent">Intenção emocional</div>
+    <div class="copy-headline">Números que<br><em>provam</em> o resultado.</div>
+    <div class="copy-body">O visitante acabou de ler a promessa. Agora ele precisa acreditar nela. Três números grandes, sem enrolação. A simplicidade aqui é a prova de confiança — quem tem resultado não precisa explicar muito.</div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="copy-card">
+        <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:20px;">Os 3 Números — Copy Final</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-label">Número 01</div>
+            <div class="tl-title">+100 empresas</div>
+            <div class="tl-desc">atendidas em Balneário Camboriú e região</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-label">Número 02</div>
+            <div class="tl-title">R$ 40.000+</div>
+            <div class="tl-desc">economizados em impostos para nossos clientes</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-label">Número 03</div>
+            <div class="tl-title">2 anos</div>
+            <div class="tl-desc">de expertise contábil local e dedicada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="anim-block gold-border" style="margin-bottom:10px;">
+        <div class="anim-tag tag-anim">Animação · Contagem</div>
+        <div class="anim-text">Os números contam do zero ao valor final quando entram na viewport. Ex: <code>0 → 100</code> em <code>1.5s ease-out</code>. O "R$" e os símbolos aparecem somente quando a contagem atinge o valor.</div>
+      </div>
+      <div class="anim-block">
+        <div class="anim-tag tag-visual">Layout Visual</div>
+        <div class="anim-text">Três números gigantes em <code>Cormorant Garamond 700</code>, <code>80px+</code>, cor ouro. Cada um com uma linha separadora vertical fina. Fundo levemente diferente do hero: <code>#111</code>.</div>
+      </div>
+      <div class="anim-block">
+        <div class="anim-tag tag-transition">Transição de Entrada</div>
+        <div class="anim-text">A seção entra com <code>clip-path: inset(0 0 100% 0)</code> → <code>inset(0 0 0% 0)</code> — efeito de "cortina" de baixo para cima. Duração: <code>800ms</code>.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 04 — QUEM SOMOS
+════════════════════════════════════════════════ -->
+<div class="scene scene-cream">
+  <div class="scene-header">
+    <span class="scene-num">04</span>
+    <span class="scene-title-label dark-label">Proposta de Valor — Quem Somos</span>
+    <span class="scene-line dark-line"></span>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-intent dark-intent">Intenção emocional</div>
+    <div class="copy-headline dark">A seção que cria<br><em>conexão humana.</em></div>
+    <div class="copy-body dark">Após o impacto (hero) e a prova (números), o visitante quer saber: "mas quem é essa empresa?". Aqui quebramos o padrão escuro com uma seção clara e quente. Contraste que ativa atenção. Tom direto, sem jargão.</div>
+  </div>
+
+  <div class="copy-card-light">
+    <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(139,93,0,0.7); margin-bottom:20px;">Copy Final — Quem Somos</div>
+
+    <div class="copy-screen" style="border-left-color:var(--gold);">
+      <div class="copy-screen-label" style="color:rgba(139,93,0,0.6);">Label de Seção</div>
+      <div class="copy-screen-text" style="color:rgba(0,0,0,0.4); font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase;">Sobre a SG Contabilidade</div>
+    </div>
+
+    <div class="copy-screen" style="border-left-color:var(--gold);">
+      <div class="copy-screen-label" style="color:rgba(139,93,0,0.6);">Headline da Seção</div>
+      <div class="copy-screen-text" style="color:var(--black);">Contabilidade estratégica.<br>Não <em>apenas</em> burocracia.</div>
+    </div>
+
+    <div class="copy-screen" style="border-left-color:rgba(0,0,0,0.1);">
+      <div class="copy-screen-label" style="color:rgba(0,0,0,0.3);">Parágrafo Principal</div>
+      <div style="font-size:15px; color:rgba(0,0,0,0.6); line-height:1.75; font-family:'DM Sans',sans-serif;">
+        A SG Contabilidade nasceu com um propósito claro: ser o parceiro financeiro que as empresas de Balneário Camboriú precisam. Atendemos MEIs, empresas do Simples Nacional, Lucro Presumido e Lucro Real — com a mesma atenção, independentemente do seu porte.
+      </div>
+    </div>
+
+    <div class="copy-screen" style="border-left-color:rgba(0,0,0,0.1);">
+      <div class="copy-screen-label" style="color:rgba(0,0,0,0.3);">Segundo Parágrafo</div>
+      <div style="font-size:15px; color:rgba(0,0,0,0.45); line-height:1.75; font-family:'DM Sans',sans-serif;">
+        Cada centavo economizado no seu imposto é resultado de trabalho técnico, planejamento e comprometimento real com o seu crescimento.
+      </div>
+    </div>
+  </div>
+
+  <div class="anim-grid" style="margin-top:16px;">
+    <div class="anim-block" style="background:rgba(0,0,0,0.03); border:0.5px solid rgba(0,0,0,0.06);">
+      <div class="anim-tag" style="background:rgba(139,93,0,0.08); color:rgba(139,93,0,0.7);">Contraste Visual</div>
+      <div class="anim-text" style="color:rgba(0,0,0,0.55);">Essa é a única seção clara da página. Fundo <code>#F7F2E8</code> (creme). Esse contraste com o preto anterior cria um "respiro" intencional — o visitante inconscientemente desacelera e lê com mais atenção.</div>
+    </div>
+    <div class="anim-block" style="background:rgba(0,0,0,0.03); border:0.5px solid rgba(0,0,0,0.06);">
+      <div class="anim-tag" style="background:rgba(0,0,0,0.05); color:rgba(0,0,0,0.4);">Entrada por Scroll</div>
+      <div class="anim-text" style="color:rgba(0,0,0,0.55);">Texto entra com <code>translateX(-40px)→0</code> e <code>opacity 0→1</code> em <code>700ms</code>. Uma linha decorativa dourada (<code>2px × 64px</code>) desliza da esquerda para decorar o título.</div>
+    </div>
+  </div>
+
+  <div class="note dark-note">
+    <strong>Nota:</strong> Não inclua foto de equipe neste momento do roteiro — pode ser adicionada futuramente. O foco da seção é a mensagem, não a imagem.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 05 — SERVIÇOS
+════════════════════════════════════════════════ -->
+<div class="scene scene-dark">
+  <div class="scene-header">
+    <span class="scene-num">05</span>
+    <span class="scene-title-label">Serviços</span>
+    <span class="scene-line"></span>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-intent">Intenção emocional</div>
+    <div class="copy-headline">Cada serviço é<br>uma <em>solução concreta.</em></div>
+    <div class="copy-body">O visitante agora quer saber o que você faz especificamente. A apresentação dos serviços deve ser objetiva, hierarquizada e visualmente densa — mas não poluída. Cada card é uma porta de entrada.</div>
+  </div>
+
+  <div class="copy-card" style="margin-bottom:8px;">
+    <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:20px;">Copy Final — 6 Serviços</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;">
+
+      <div style="border:0.5px solid var(--border); border-radius:8px; padding:20px;">
+        <div style="font-size:10px; color:var(--gold-dim); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">01</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:600; color:#fff; margin-bottom:6px;">Abertura de Empresas</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.38); line-height:1.55;">Constituição, alterações societárias e regularização de CNPJs. Do zero ao operacional.</div>
+      </div>
+
+      <div style="border:0.5px solid var(--border); border-radius:8px; padding:20px;">
+        <div style="font-size:10px; color:var(--gold-dim); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">02</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:600; color:#fff; margin-bottom:6px;">Escrituração Fiscal</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.38); line-height:1.55;">Balancetes, DREs, obrigações acessórias e entrega de declarações dentro do prazo. Sem surpresas.</div>
+      </div>
+
+      <div style="border:0.5px solid var(--border); border-radius:8px; padding:20px;">
+        <div style="font-size:10px; color:var(--gold-dim); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">03</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:600; color:#fff; margin-bottom:6px;">Planejamento Tributário</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.38); line-height:1.55;">Analisamos o regime ideal e encontramos oportunidades legais de redução de impostos.</div>
+      </div>
+
+      <div style="border:0.5px solid var(--border); border-radius:8px; padding:20px;">
+        <div style="font-size:10px; color:var(--gold-dim); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">04</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:600; color:#fff; margin-bottom:6px;">Departamento Pessoal</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.38); line-height:1.55;">Folha de pagamento, admissões, demissões, eSocial e tudo relacionado aos seus colaboradores.</div>
+      </div>
+
+      <div style="border:0.5px solid var(--border); border-radius:8px; padding:20px;">
+        <div style="font-size:10px; color:var(--gold-dim); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">05</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:600; color:#fff; margin-bottom:6px;">MEI e Simples Nacional</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.38); line-height:1.55;">Orientação completa para microempreendedores e empresas do Simples, com acompanhamento mensal.</div>
+      </div>
+
+      <div style="border:0.5px solid var(--border); border-radius:8px; padding:20px;">
+        <div style="font-size:10px; color:var(--gold-dim); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">06</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:600; color:#fff; margin-bottom:6px;">Lucro Presumido e Real</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.38); line-height:1.55;">Gestão contábil completa para médio e grande porte, incluindo apuração trimestral.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="anim-grid">
+    <div class="anim-block gold-border">
+      <div class="anim-tag tag-interaction">Hover nos Cards</div>
+      <div class="anim-text">Ao passar o mouse: borda do card muda de <code>rgba(212,160,23,0.15)</code> para <code>rgba(212,160,23,0.6)</code>. O número do serviço aumenta levemente de escala. Background do card passa de <code>transparent</code> para <code>rgba(212,160,23,0.04)</code>. Duração: <code>250ms</code>.</div>
+    </div>
+    <div class="anim-block">
+      <div class="anim-tag tag-anim">Entrada Staggered</div>
+      <div class="anim-text">Os 6 cards entram em cascata da esquerda para a direita, linha por linha. Stagger de <code>80ms</code> entre cada card. Cada um com <code>translateY(30px)→0</code> e <code>opacity 0→1</code> em <code>600ms</code>.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 06 — PARA QUEM / DIFERENCIAIS
+════════════════════════════════════════════════ -->
+<div class="scene scene-navy">
+  <div class="scene-header">
+    <span class="scene-num">06</span>
+    <span class="scene-title-label">Para Quem Atendemos + Diferenciais</span>
+    <span class="scene-line"></span>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-intent">Intenção emocional</div>
+    <div class="copy-headline">O visitante se<br><em>reconhece</em> aqui.</div>
+    <div class="copy-body">Essa seção cria identificação. Quando o prospect lê "MEI — Começando agora?" ele sente que a empresa fala com ele. É o momento de personalização antes da conversão.</div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="copy-card">
+        <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:16px;">Copy — Para Quem Atendemos</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; color:#fff; margin-bottom:20px;">Seu negócio tem<br>um lugar aqui.</div>
+        <div class="timeline" style="padding-left:28px;">
+          <div class="tl-item">
+            <div class="tl-label">MEI</div>
+            <div class="tl-title" style="font-size:17px;">Começando agora?</div>
+            <div class="tl-desc">Te ajudamos a crescer com segurança e sem perder dinheiro.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-label">Simples Nacional</div>
+            <div class="tl-title" style="font-size:17px;">Organização e economia.</div>
+            <div class="tl-desc">Para prestadores e comércio que querem mais controle.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-label">Lucro Presumido</div>
+            <div class="tl-title" style="font-size:17px;">Em expansão?</div>
+            <div class="tl-desc">Controle e planejamento para empresas que crescem rápido.</div>
+          </div>
+          <div class="tl-item" style="margin-bottom:0;">
+            <div class="tl-label">Lucro Real</div>
+            <div class="tl-title" style="font-size:17px;">Operações complexas.</div>
+            <div class="tl-desc">Precisão e visão estratégica para grandes estruturas.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="copy-card">
+        <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:16px;">Copy — Por Que a SG?</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; color:#fff; margin-bottom:20px;">Cinco razões que<br>fazem diferença.</div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:20px; height:20px; border-radius:50%; background:rgba(212,160,23,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; font-size:10px; color:var(--gold);">✓</div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.6); line-height:1.55;">Atendimento personalizado — você fala com quem entende do seu segmento</div>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:20px; height:20px; border-radius:50%; background:rgba(212,160,23,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; font-size:10px; color:var(--gold);">✓</div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.6); line-height:1.55;">Respostas rápidas via WhatsApp — sem fila, sem demora</div>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:20px; height:20px; border-radius:50%; background:rgba(212,160,23,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; font-size:10px; color:var(--gold);">✓</div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.6); line-height:1.55;">Foco em economia tributária real e comprovada — R$ 40k+ já economizados</div>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:20px; height:20px; border-radius:50%; background:rgba(212,160,23,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; font-size:10px; color:var(--gold);">✓</div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.6); line-height:1.55;">Localização estratégica em Balneário Camboriú — atendimento local e presencial</div>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:20px; height:20px; border-radius:50%; background:rgba(212,160,23,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; font-size:10px; color:var(--gold);">✓</div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.6); line-height:1.55;">Equipe atualizada com as mudanças da legislação tributária brasileira</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="anim-block gold-border" style="margin-top:8px;">
+    <div class="anim-tag tag-visual">Fundo — Navy</div>
+    <div class="anim-text">O fundo navy (<code>#0D1B2E</code>) diferencia essa seção visualmente. Cria um ritmo: preto → creme → preto → navy → preto. A variação de fundo guia o olhar e impede a monotonia que mata a leitura em landing pages longas.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 07 — CTA FINAL
+════════════════════════════════════════════════ -->
+<div class="scene scene-dark">
+  <div class="scene-header">
+    <span class="scene-num">07</span>
+    <span class="scene-title-label">CTA Final — Conversão</span>
+    <span class="scene-line"></span>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-intent">Intenção emocional</div>
+    <div class="copy-headline">A última chance<br>de converter. <em>Faça valer.</em></div>
+    <div class="copy-body">O visitante chegou até aqui. Ele está convencido ou muito próximo disso. O CTA final precisa ser o mais limpo e direto de toda a página — sem distrações. Uma pergunta. Uma resposta. Um botão.</div>
+  </div>
+
+  <div class="copy-card">
+    <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:24px;">Copy Final — CTA</div>
+
+    <div style="text-align:center; padding:48px 0;">
+      <div style="font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(212,160,23,0.5); margin-bottom:16px;">Deu para ver o quanto você pode economizar?</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:52px; font-weight:700; color:var(--gold); line-height:1.05; margin-bottom:14px;">Pronto para pagar<br>menos imposto?</div>
+      <div style="font-size:15px; color:rgba(255,255,255,0.4); margin-bottom:36px; line-height:1.7;">Fale agora com a SG Contabilidade e descubra quanto<br>sua empresa pode economizar ainda esse mês.</div>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <div style="background:var(--gold); color:var(--black); font-size:14px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:16px 40px; border-radius:4px; cursor:pointer;">📲 Falar no WhatsApp</div>
+        <div style="border:0.5px solid rgba(212,160,23,0.3); color:rgba(212,160,23,0.65); font-size:14px; padding:16px 32px; border-radius:4px; cursor:pointer; letter-spacing:0.06em; text-transform:uppercase;">Ver no Instagram</div>
+      </div>
+      <div style="margin-top:20px; font-size:12px; color:rgba(255,255,255,0.2);">(47) 99749-3061 · @sgscontabilidade</div>
+    </div>
+  </div>
+
+  <div class="anim-grid">
+    <div class="anim-block gold-border">
+      <div class="anim-tag tag-anim">Entrada da Headline</div>
+      <div class="anim-text">A headline entra com escala <code>0.92→1</code> combinada com <code>opacity 0→1</code> em <code>900ms ease-out</code>. Efeito de "materialização" — como se a frase surgisse do nada. Mais impactante do que apenas fade.</div>
+    </div>
+    <div class="anim-block">
+      <div class="anim-tag tag-visual">Fundo do CTA</div>
+      <div class="anim-text">Uma linha dourada horizontal (<code>1px</code>) atravessa toda a largura da tela acima da seção — separador que sinaliza o "fechamento" da narrativa. Animada com <code>scaleX 0→1</code> em <code>1.2s</code> ao entrar na viewport.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SEÇÃO 08 — RODAPÉ
+════════════════════════════════════════════════ -->
+<div class="scene" style="background:#050505; padding-top:48px; padding-bottom:48px;">
+  <div class="scene-header">
+    <span class="scene-num">08</span>
+    <span class="scene-title-label">Rodapé</span>
+    <span class="scene-line"></span>
+  </div>
+
+  <div class="copy-card">
+    <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:20px;">Copy Final — Rodapé</div>
+    <div style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px;">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:600; color:var(--gold); margin-bottom:10px;">SG Contabilidade</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.3); line-height:1.7;">Contabilidade estratégica para empresas<br>que querem crescer com segurança.</div>
+        <div style="margin-top:16px; font-size:11px; color:rgba(255,255,255,0.18);">Balneário Camboriú, SC — Brasil</div>
+      </div>
+      <div>
+        <div style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.2); margin-bottom:12px;">Contato</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.45); line-height:2;">(47) 99749-3061<br>@sgscontabilidade</div>
+      </div>
+      <div>
+        <div style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.2); margin-bottom:12px;">Serviços</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.35); line-height:2;">Abertura de Empresas<br>Planejamento Tributário<br>Depto. Pessoal<br>Escrituração Fiscal</div>
+      </div>
+    </div>
+    <div style="height:0.5px; background:rgba(255,255,255,0.05); margin:32px 0 20px;"></div>
+    <div style="display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,0.18);">
+      <div>© 2025 SG Contabilidade. Todos os direitos reservados.</div>
+      <div>Balneário Camboriú · SC · Brasil</div>
+    </div>
+  </div>
+</div>
+
+<!-- RESUMO FINAL -->
+<div class="philosophy" style="border-top:1px solid rgba(255,255,255,0.04); border-bottom:none;">
+  <div class="philosophy-title">Resumo do Roteiro — Fluxo Narrativo</div>
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0;">
+    <div class="philo-item" style="padding:20px 24px;">
+      <div style="font-size:10px; color:var(--gold-dim); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">01–02</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:600; color:#fff; margin-bottom:4px;">Impacto</div>
+      <div style="font-size:12px; color:rgba(255,255,255,0.35);">Navbar + Hero. A promessa central em preto e ouro. Sem ruído.</div>
+    </div>
+    <div class="philo-item" style="padding:20px 24px;">
+      <div style="font-size:10px; color:var(--gold-dim); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">03–04</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:600; color:#fff; margin-bottom:4px;">Credibilidade</div>
+      <div style="font-size:12px; color:rgba(255,255,255,0.35);">Números que provam. Quem somos com seção creme de contraste.</div>
+    </div>
+    <div class="philo-item" style="padding:20px 24px;">
+      <div style="font-size:10px; color:var(--gold-dim); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">05–06</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:600; color:#fff; margin-bottom:4px;">Identificação</div>
+      <div style="font-size:12px; color:rgba(255,255,255,0.35);">Serviços + Para quem. O visitante se vê como cliente.</div>
+    </div>
+    <div class="philo-item" style="padding:20px 24px; border-right:none;">
+      <div style="font-size:10px; color:var(--gold-dim); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">07–08</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:600; color:#fff; margin-bottom:4px;">Conversão</div>
+      <div style="font-size:12px; color:rgba(255,255,255,0.35);">CTA final limpo e rodapé. Um clique para o WhatsApp.</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

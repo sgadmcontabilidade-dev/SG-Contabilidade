@@ -1,0 +1,185 @@
+========================================================
+  ESTRUTURA DA LANDING PAGE — SG Contabilidade
+========================================================
+
+
+--------------------------------------------------------
+SEÇÃO 1 — HERO (Impacto Imediato)
+--------------------------------------------------------
+
+Headline principal:
+  Contabilidade que economiza. Gestão que cresce.
+
+Subtítulo:
+  Cuidamos dos números para você focar no que realmente importa: o seu negócio.
+
+CTA Principal:
+  Quero uma análise gratuita → (link para WhatsApp)
+
+CTA Secundário:
+  Conheça nossos serviços ↓
+
+
+--------------------------------------------------------
+SEÇÃO 2 — NÚMEROS (Prova Social)
+--------------------------------------------------------
+
+Em 2 anos de atuação em Balneário Camboriú e região:
+
+  +100               R$ 40 mil+                  2 anos
+  Empresas atendidas Economizados em impostos     De expertise local
+
+
+--------------------------------------------------------
+SEÇÃO 3 — PROPOSTA DE VALOR (Quem Somos)
+--------------------------------------------------------
+
+Título:
+  Contabilidade estratégica. Não apenas burocracia.
+
+Texto:
+  A SG Contabilidade nasceu com um propósito claro: ser o parceiro financeiro
+  que as empresas de Balneário Camboriú precisam. Atendemos MEIs, empresas do
+  Simples Nacional, Lucro Presumido e Lucro Real — com a mesma atenção,
+  independentemente do seu tamanho.
+
+  Aqui, cada centavo economizado no seu imposto é resultado de trabalho técnico,
+  planejamento e comprometimento real com o seu crescimento.
+
+
+--------------------------------------------------------
+SEÇÃO 4 — SERVIÇOS
+--------------------------------------------------------
+
+Título:
+  O que fazemos por você
+
+Subtítulo:
+  Soluções completas para cada fase do seu negócio.
+
+---
+
+Abertura e Regularização de Empresas
+  Constituição, alterações societárias e regularização de CNPJs.
+  Do zero ao operacional.
+
+---
+
+Contabilidade e Escrituração Fiscal
+  Balancetes, DREs, obrigações acessórias e entrega de declarações
+  dentro do prazo. Sem surpresas.
+
+---
+
+Planejamento Tributário
+  Analisamos o regime ideal para a sua empresa e encontramos oportunidades
+  legais de redução de impostos.
+
+---
+
+Departamento Pessoal
+  Folha de pagamento, admissões, demissões, eSocial e tudo relacionado
+  aos seus colaboradores.
+
+---
+
+MEI e Simples Nacional
+  Orientação completa para microempreendedores e empresas do Simples,
+  com acompanhamento mensal.
+
+---
+
+Lucro Presumido e Lucro Real
+  Gestão contábil completa para empresas de médio e grande porte,
+  incluindo apuração trimestral.
+
+
+--------------------------------------------------------
+SEÇÃO 5 — DIFERENCIAIS
+--------------------------------------------------------
+
+Título:
+  Por que a SG?
+
+  - Atendimento personalizado — você fala com quem entende do seu segmento
+  - Respostas rápidas via WhatsApp — sem fila, sem demora
+  - Foco em economia tributária real e comprovada
+  - Localização estratégica em Balneário Camboriú
+  - Equipe atualizada com as mudanças da legislação brasileira
+
+
+--------------------------------------------------------
+SEÇÃO 6 — PARA QUEM ATENDEMOS
+--------------------------------------------------------
+
+Título:
+  Seu negócio tem um lugar aqui
+
+  MEI
+  Começando agora? Te ajudamos a crescer com segurança.
+
+  Simples Nacional
+  Prestadores de serviço e comércio que precisam de organização e economia.
+
+  Lucro Presumido
+  Empresas em expansão que exigem controle e planejamento.
+
+  Lucro Real
+  Grandes operações que demandam precisão e visão estratégica.
+
+
+--------------------------------------------------------
+SEÇÃO 7 — DEPOIMENTOS (Espaço reservado)
+--------------------------------------------------------
+
+Título:
+  O que dizem nossos clientes
+
+  [Inserir depoimento 1 — nome, empresa e cidade]
+  [Inserir depoimento 2 — nome, empresa e cidade]
+  [Inserir depoimento 3 — nome, empresa e cidade]
+
+
+--------------------------------------------------------
+SEÇÃO 8 — CTA FINAL (Conversão)
+--------------------------------------------------------
+
+Título:
+  Pronto para pagar menos imposto?
+
+Subtítulo:
+  Fale agora com a SG Contabilidade e descubra quanto sua empresa pode economizar.
+
+Botão principal:
+  Falar no WhatsApp — (47) 99749-3061
+
+Botão secundário:
+  Seguir no Instagram — @sgscontabilidade
+
+
+--------------------------------------------------------
+SEÇÃO 9 — RODAPÉ
+--------------------------------------------------------
+
+  SG Contabilidade
+  Balneário Camboriú, SC
+  (47) 99749-3061
+  @sgscontabilidade
+  © 2025 SG Contabilidade. Todos os direitos reservados.
+
+
+========================================================
+  OBSERVAÇÕES PARA O DESENVOLVIMENTO
+========================================================
+
+  1. O CTA "análise gratuita" no Hero pode ser ajustado caso o modelo
+     comercial não inclua nenhuma consulta sem custo. Sugestão alternativa:
+     "Quero reduzir meus impostos agora".
+
+  2. A seção de Depoimentos é o único campo em aberto — quanto mais
+     específico (nome real, empresa, resultado obtido), mais converte.
+
+  3. Ordem recomendada das seções:
+     impacto → prova social → serviços → diferenciais → conversão.
+
+========================================================
